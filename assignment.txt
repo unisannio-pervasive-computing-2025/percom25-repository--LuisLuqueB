@@ -1,0 +1,43 @@
+Descrizione informale in linguaggio naturale dell'elaborato:
+
+L’applicazione da realizzare, basata su front-end per piattaforma mobile e backend di supporto,
+deve supportare le attività di comunicazione che un insieme di soggetti (nel seguito indicati
+come “partecipanti” o "tutor") di aziende diverse, svolgono per lo sviluppo di progetti congiunti
+(tramite gruppi).
+Ogni utente, lanciata l'applicazione, deve registrare un account fornendo un nome, una e-mail
+ed una password ed alcuni dati essenziali specificati di seguito.
+In particolare, durante la registrazione è necessario fornire i seguenti dati essenziali:
+- Nome e cognome completo
+- Nickname univoco
+- Immagine di profilo (utilizzata anche nella chat)
+- Azienda
+- Provincia
+- Se si è "Tutor" o "Partecipante"
+Vi sono due forme di comunicazione: chat in gruppo tra partecipanti e notifiche di materiale.
+
+Gruppi e relative chat (IGNORARE IL REQUISITO PER ELABORATO INDIVIDUALE)
+----------------------
+Un partecipante può creare un gruppo ed aggiungere ad esso altri partecipanti tramite nickname.
+Ogni gruppo appartiene alla azienda del suo creatore.
+I tutor sono aggiunti a tutti i gruppi della propria azienda di appartenenza come amministratori
+(per cui possono eliminare utenti dal gruppo o cancellare il gruppo).
+Una sezione "Gruppi" elenca i gruppi in cui ciascun partecipante/tutor è incluso.
+Ogni gruppo determina una chat tra tutti i partecipanti del gruppo accessibile dalla relativa lista.
+Le chat devono consentire scambio di soli messaggi di testo (unicode), indicazione dell'orario di arrivo
+di ciascun messaggio e dell'indicazione dell'utente che ha scritto ogni messaggio (ad. es. mediante nickname
+ed immagine di profilo).
+
+Materiale disponibile
+------------------------------------
+Ogni utente dell'applicazione riceve nuovo materiale che si rende disponibile.
+Ogni item specifica un titolo, una descrizione, una tipologia ed un link di una delle seguenti tipologie
+(dal punto di vista dell'applicazione sono sempre trattati *solo* come URI/URL che l'utente può
+utilizzare esternamente a sua discrezione - va solo comunicato indicandone la tipologia tra pagina web,
+video o live-stream, podcast, post su Social Networks o documento).
+Il materiale aggiuntivo viene inserito in una vista dedicata (Event Stream) che elenca il materiale (titolo,
+link e descrizione) ricevuto.
+Per testare questa funzionalità, generare link giornalieri di esempio delle varie tipologie nel backend.
+Nota:
+L'applicazione mobile può essere realizzata mediante il framework Flutter o mediante Android SDK.
+Il segmento di backend può essere realizzato mediante Google Firebase o ad-hoc mediante uno dei
+framework Vert.X o Spring.
