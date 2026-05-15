@@ -36,7 +36,7 @@ public class MaterialGeneratorDaily {
         ));
 
         catalog.add(new MaterialItem(
-                "Firebase Firestore Guide",
+                "Firebase Guide",
                 "Database NoSQL Firebase",
                 "document",
                 "https://firebase.google.com"
@@ -50,15 +50,15 @@ public class MaterialGeneratorDaily {
         ));
 
         catalog.add(new MaterialItem(
-                "Live Coding Session",
-                "Programmazione in tempo reale",
+                "App Coding Session",
+                "Programmazione in live di un'app mobile",
                 "live-stream",
                 "https://twitch.tv"
         ));
 
         catalog.add(new MaterialItem(
-                "Post Social Dev",
-                "Aggiornamenti community developer",
+                "App Update Post",
+                "Aggiornamenti dell'app",
                 "social-post",
                 "https://twitter.com"
         ));
@@ -72,23 +72,23 @@ public class MaterialGeneratorDaily {
 
         catalog.add(new MaterialItem(
                 "Security Basics",
-                "Sicurezza nelle app mobile",
+                "Introduzione alla sicurezza nelle app mobile",
                 "document",
                 "https://owasp.org"
         ));
 
         catalog.add(new MaterialItem(
-                "Kotlin Intro",
+                "Java Introduction",
                 "Introduzione a Kotlin",
                 "video",
                 "https://youtube.com"
         ));
 
         catalog.add(new MaterialItem(
-                "System Design Basics",
+                "Software Design",
                 "Architettura software base",
                 "document",
-                "https://martinfowler.com"
+                "https://google.com"
         ));
     }
 
@@ -101,7 +101,7 @@ public class MaterialGeneratorDaily {
                 .get()
                 .addOnSuccessListener(document -> {
                     if (document.exists()) {
-                        Log.d("MaterialGen", "Materiale già generato oggi: " + today);
+                        Log.d("MaterialGen", "Il Materiale è già stato generato oggi: " + today);
                         return;
                     }
 
@@ -116,13 +116,11 @@ public class MaterialGeneratorDaily {
                     materialData.put("createdAt", FieldValue.serverTimestamp());
                     materialData.put("date", today);
 
-                    // Prima salva il materiale...
                     db.collection("materials")
                             .add(materialData)
                             .addOnSuccessListener(docRef -> {
                                 Log.d("MaterialGen", "Materiale aggiunto: " + selected.getTitle());
 
-                                // ...poi marca come già generato
                                 Map<String, Object> dailyData = new HashMap<>();
                                 dailyData.put("generated", true);
                                 dailyData.put("date", today);

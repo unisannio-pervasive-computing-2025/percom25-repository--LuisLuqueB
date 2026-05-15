@@ -5,7 +5,6 @@ import static org.junit.Assert.*;
 
 public class ValidatorTest {
 
-    // Metodi di validazione (logica specchio di quella in RegisterActivity)
     private boolean isFieldValid(String text) {
         return text != null && text.trim().length() > 0;
     }

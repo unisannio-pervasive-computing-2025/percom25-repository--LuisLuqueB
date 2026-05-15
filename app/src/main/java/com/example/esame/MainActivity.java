@@ -26,10 +26,8 @@ public class MainActivity extends AppCompatActivity {
         btnEventStream = findViewById(R.id.btnEventStream);
         btnLogout = findViewById(R.id.btnLogout);
 
-        // 🔥 GENERAZIONE MATERIALI GIORNALIERI (MANCAVA QUESTO)
         MaterialGeneratorDaily.generateDailyMaterial();
 
-        // 🔥 Vai a Event Stream
         btnEventStream.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, EventStreamActivity.class);
             startActivity(intent);
@@ -63,7 +61,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
 
-        // 🔒 Se non loggato, torna al login
         if (auth.getCurrentUser() == null) {
             Intent intent = new Intent(MainActivity.this, LoginActivity.class);
             startActivity(intent);

@@ -32,7 +32,7 @@ public class EventStreamActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_event_stream);
 
-        // Toolbar con freccia
+        // Toolbar con freccia per tornare indietro
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -75,7 +75,7 @@ public class EventStreamActivity extends AppCompatActivity {
                 });
     }
 
-    // Freccia indietro — torna alla MainActivity
+    // Freccia indietro per tornare alla Main Activity
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {

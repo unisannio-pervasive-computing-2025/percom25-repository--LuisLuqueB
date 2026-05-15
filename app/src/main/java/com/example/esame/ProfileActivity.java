@@ -53,7 +53,6 @@ public class ProfileActivity extends AppCompatActivity {
 
         loadUserData();
 
-        // Cliccando sulla foto si apre la galleria
         ivProfileDetail.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
             intent.setType("image/*");
@@ -62,10 +61,9 @@ public class ProfileActivity extends AppCompatActivity {
 
         btnUpdateProfile.setOnClickListener(v -> {
             if (newImageUri != null) {
-                // Se ha scelto una nuova foto, carichiamo prima quella
                 uploadNewImage();
             } else {
-                // Altrimenti aggiorniamo solo i testi
+                // Altrimenti si aggiornano solo i testi
                 updateFirestoreData(null);
             }
         });
@@ -76,7 +74,7 @@ public class ProfileActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 200 && resultCode == RESULT_OK && data != null) {
             newImageUri = data.getData();
-            ivProfileDetail.setImageURI(newImageUri); // Anteprima immediata
+            ivProfileDetail.setImageURI(newImageUri);
         }
     }
 
@@ -107,7 +105,7 @@ public class ProfileActivity extends AppCompatActivity {
         String nick = etProfileNickname.getText().toString().trim();
         String azienda = etProfileAzienda.getText().toString().trim();
 
-        // Se newImageUrl è null, non aggiorniamo il campo imageUrl su Firestore
+        // Se newImageUrl è null, non viene aggiornato il campo imageUrl su Firestore
         if (newImageUrl != null) {
             db.collection("users").document(userId)
                     .update("nome", nome, "nickname", nick, "azienda", azienda, "imageUrl", newImageUrl)

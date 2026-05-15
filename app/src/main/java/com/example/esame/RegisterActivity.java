@@ -67,8 +67,8 @@ public class RegisterActivity extends AppCompatActivity {
         btnSelectImage = findViewById(R.id.btnSelectImage);
         btnRegister = findViewById(R.id.btnRegister);
 
-        // Setup Spinner
-        String[] ruoli = {"Studente", "Docente", "Professionista"};
+        // Spinner
+        String[] ruoli = {"Tutor", "Partecipante"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, ruoli);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerRuolo.setAdapter(adapter);
@@ -102,20 +102,14 @@ public class RegisterActivity extends AppCompatActivity {
         String pass = etPassword.getText().toString().trim();
         String ruolo = spinnerRuolo.getSelectedItem().toString();
 
-        // 1. Controllo Nome
         if (nome.isEmpty()) { etNome.setError("Inserisci il nome"); etNome.requestFocus(); return; }
 
-        // 2. Controllo Nickname
         if (nick.isEmpty()) { etNickname.setError("Inserisci il nickname"); etNickname.requestFocus(); return; }
 
-        // 3. Controllo Azienda (AGGIUNTO)
         if (azienda.isEmpty()) { etAzienda.setError("Inserisci l'azienda"); etAzienda.requestFocus(); return; }
 
-        // 4. Controllo Provincia (AGGIUNTO)
         if (prov.isEmpty()) { etProvincia.setError("Inserisci la provincia"); etProvincia.requestFocus(); return; }
 
-        // 5. Controllo Email con pattern (AGGIUNTO)
-        // Utilizziamo Patterns.EMAIL_ADDRESS che è una costante di Android per verificare il formato mail
         if (email.isEmpty()) {
             etEmail.setError("Inserisci l'email");
             etEmail.requestFocus();
@@ -126,13 +120,10 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // 6. Controllo Password
         if (pass.length() < 6) { etPassword.setError("Password almeno di 6 caratteri"); etPassword.requestFocus(); return; }
 
-        // 7. Controllo Immagine
         if (imageUri == null) { Toast.makeText(this, "Seleziona una foto profilo", Toast.LENGTH_SHORT).show(); return; }
 
-        // Se tutti i controlli passano, procediamo
         auth.createUserWithEmailAndPassword(email, pass).addOnCompleteListener(task -> {
             if (task.isSuccessful()) {
                 uploadImageAndSaveData(nome, nick, azienda, prov, email, ruolo);
@@ -143,41 +134,29 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void uploadImageAndSaveData(String nome, String nick, String azienda, String prov, String email, String ruolo) {
-        // 1. Recuperiamo l'ID unico dell'utente appena creato su Firebase Auth
         String uid = auth.getCurrentUser().getUid();
 
-        // 2. Creiamo un riferimento nel Firebase Storage con un nome file unico (UUID)
         StorageReference ref = storageReference.child("profile_images/" + UUID.randomUUID().toString());
 
-        // 3. Carichiamo il file (Uri) scelto dall'utente
         ref.putFile(imageUri).addOnSuccessListener(taskSnapshot -> {
 
-            // 4. Se il caricamento della foto ha successo, recuperiamo l'URL pubblico della foto
             ref.getDownloadUrl().addOnSuccessListener(uri -> {
                 String imageUrl = uri.toString();
 
-                // 5. Creiamo l'oggetto User con tutti i dati (incluso l'URL della foto)
                 User user = new User(nome, nick, azienda, prov, email, ruolo, imageUrl);
 
-                // 6. Salviamo l'oggetto su Firestore nella collezione "users" usando l'UID come nome documento
                 db.collection("users").document(uid).set(user).addOnSuccessListener(unused -> {
 
-                    // Messaggio di successo
                     Toast.makeText(this, "Registrazione completata! Adesso effettua il login.", Toast.LENGTH_LONG).show();
 
-                    // 7. LOGOUT: Firebase logga l'utente in automatico dopo createUser,
-                    // ma noi vogliamo che riparta dal Login per sicurezza.
                     auth.signOut();
 
-                    // 8. NAVIGAZIONE: Torniamo alla LoginActivity
                     Intent intent = new Intent(this, LoginActivity.class);
 
-                    // FLAG CRITICI: Puliscono la "pila" (Back Stack) delle Activity.
-                    // Impediscono all'utente di tornare alla schermata di registrazione premendo "Indietro".
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
 
                     startActivity(intent);
-                    finish(); // Chiude definitivamente questa Activity
+                    finish();
                 });
             }).addOnFailureListener(e -> {
                 Toast.makeText(this, "Errore nel recupero URL foto: " + e.getMessage(), Toast.LENGTH_SHORT).show();

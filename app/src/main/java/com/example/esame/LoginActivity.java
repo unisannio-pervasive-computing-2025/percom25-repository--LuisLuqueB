@@ -23,7 +23,7 @@ public class LoginActivity extends AppCompatActivity {
 
         auth = FirebaseAuth.getInstance();
 
-        // Se l'utente è già loggato, vai direttamente alla Main
+        // Se l'utente è già loggato, vado direttamente alla Main Activity
         if (auth.getCurrentUser() != null) {
             startActivity(new Intent(this, MainActivity.class));
             finish();
@@ -45,7 +45,6 @@ public class LoginActivity extends AppCompatActivity {
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
-        // VALIDAZIONE
         if (email.isEmpty()) {
             etEmail.setError("Inserisci l'email");
             etEmail.requestFocus();
